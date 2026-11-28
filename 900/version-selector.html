@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es" manifest="../navigation.manifest">
+
+<head>
+    <link rel="icon" type="image/png" href="../minihost.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINIHOST // PS4 9.00-9.60 HOST / VERSION</title>
+    <style>
+        :root {
+            --bg: #151515;
+            --panel: #1c1c1c;
+            --panel-2: #242424;
+            --line: #2e2e2e;
+            --line-bright: #454545;
+            --text: #f5f5f5;
+            --muted: #b5b5b5;
+            --dim: #828282;
+            --accent: #39d6c5;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { background: var(--bg); }
+        html, body { min-height: 100%; }
+        body {
+            background-color: var(--bg);
+            background-image: linear-gradient(rgba(57, 214, 197, .05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(57, 214, 197, .05) 1px, transparent 1px);
+            background-size: 36px 36px;
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            font: 17px/1.4 Consolas, "Liberation Mono", monospace;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        a { color: inherit; }
+
+        .app { display: flex; flex: 1 0 auto; flex-direction: column; margin: 0 auto; padding: 14px 26px 12px; width: min(100% - 52px, 1220px); }
+
+        /* Top status bar */
+        .bar {
+            align-items: center;
+            border: 1px solid var(--line-bright);
+            display: flex;
+            font-size: 14px;
+            justify-content: space-between;
+            letter-spacing: .1em;
+            padding: 10px 16px;
+            text-transform: uppercase;
+        }
+        .bar b { color: var(--accent); font-weight: 400; }
+        .bar-fw { color: var(--dim); }
+        .bar-fw::before { color: var(--accent); content: "\25CF "; }
+
+        .layout { display: flex; flex: 1 0 auto; flex-direction: column; padding: 20px 0 0; }
+
+        /* Header */
+        .kicker { color: var(--accent); font-size: 14px; letter-spacing: .14em; margin: 0 0 12px; }
+        h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 400; letter-spacing: -.07em; line-height: 1; margin: 0; }
+        h1 em { color: var(--accent); font-style: normal; }
+        .sub { color: var(--muted); font-size: 17px; margin: 13px 0 0; max-width: 720px; }
+        .boot { color: var(--dim); font-size: 14px; list-style: none; margin: 12px 0 0; }
+        .boot li { margin: 3px 0; }
+        .boot b { color: var(--accent); font-weight: 400; }
+
+        /* Version selection */
+        .menu { border: 1px solid var(--line); margin-top: 22px; padding: 14px; }
+        .menu-top {
+            align-items: baseline;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 11px;
+            padding: 0 4px 10px;
+        }
+        .menu-title { color: var(--text); font-size: 15px; letter-spacing: .12em; text-transform: uppercase; }
+        .menu-hint { color: var(--dim); font-size: 13px; }
+        .version-grid { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+        .version-card {
+            align-items: center;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            cursor: pointer;
+            display: flex;
+            min-height: 128px;
+            padding: 16px 18px;
+        }
+        .version-card:hover, .version-card:focus {
+            background: var(--panel-2);
+            border-color: var(--accent);
+            outline: 0;
+        }
+        .version-card:focus { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+        .card-index { color: var(--dim); font-size: 15px; min-width: 44px; }
+        .version-card:hover .card-index, .version-card:focus .card-index { color: var(--accent); }
+        .version-badge { color: var(--dim); display: block; font-size: 12px; letter-spacing: .12em; margin-bottom: 6px; text-transform: uppercase; }
+        .version-card.latest .version-badge { color: var(--accent); }
+        .version-title { color: var(--text); font-size: 21px; line-height: 1.2; }
+        .version-number { color: var(--accent); font-size: 16px; }
+        .version-description { color: var(--muted); display: block; font-size: 13px; line-height: 1.5; margin-top: 7px; }
+        .card-action { color: var(--dim); font-size: 13px; margin-left: auto; padding-left: 12px; white-space: nowrap; }
+        .version-card:hover .card-action, .version-card:focus .card-action { color: var(--accent); }
+
+        /* Footer */
+        .foot {
+            border-top: 1px solid var(--line);
+            color: var(--dim);
+            font-size: 13px;
+            margin-top: 16px;
+            padding: 12px 4px 2px;
+            text-align: center;
+        }
+        .foot a { color: var(--muted); }
+        .foot a:hover, .foot a:focus { color: var(--accent); }
+
+        @media (max-width: 760px) {
+            body { overflow: auto; }
+            .app { padding: 8px 10px; width: min(100% - 20px, 560px); }
+            .bar { font-size: 12px; padding: 8px 12px; }
+            .layout { padding-top: 14px; }
+            h1 { font-size: 38px; }
+            .sub { font-size: 16px; }
+            .version-grid { grid-template-columns: 1fr; }
+            .version-card { min-height: 104px; }
+            .menu-hint { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <header class="bar">
+            <span><b>MINIHOST</b> // hosts de PS4</span>
+            <span class="bar-fw">FW 9.00-9.60 listo</span>
+        </header>
+
+        <main class="layout">
+            <p class="kicker">$ seleccionar --goldhen</p>
+            <h1>Elegí la <em>versión</em></h1>
+            <p class="sub">Seleccioná la versión de GoldHEN que querés guardar en caché y usar con el host PSFree 9.xx.</p>
+            <ul class="boot">
+                <li>[ <b>ok</b> ] cadena PSFree 1.7 lista</li>
+                <li>[ <b>ok</b> ] 2 versiones disponibles</li>
+            </ul>
+
+            <section class="menu" aria-label="Versiones de GoldHEN">
+                <div class="menu-top">
+                    <span class="menu-title">Versiones disponibles</span>
+                    <span class="menu-hint">&uarr; &darr; mover &nbsp; X seleccionar</span>
+                </div>
+                <div class="version-grid">
+                    <div class="version-card latest" onclick="selectVersion('v2.4b18.14')" tabindex="0"
+                        data-version="latest">
+                        <span class="card-index">01</span>
+                        <span>
+                            <span class="version-badge latest">Más reciente</span>
+                            <span class="version-title">GoldHEN <span class="version-number">v2.4b18.14</span></span>
+                            <span class="version-description">Versión más reciente, con mejoras de estabilidad, nuevas funciones y mayor compatibilidad. Recomendada para la mayoría de los usuarios.</span>
+                        </span>
+                        <span class="card-action">[ ELEGIR ]</span>
+                    </div>
+
+                    <div class="version-card" onclick="selectVersion('v2.4b18.10')" tabindex="0" data-version="stable">
+                        <span class="card-index">02</span>
+                        <span>
+                            <span class="version-badge">Estable</span>
+                            <span class="version-title">GoldHEN <span class="version-number">v2.4b18.10</span></span>
+                            <span class="version-description">Versión estable anterior, con fiabilidad probada. Elegila si la más reciente presenta problemas o priorizás la estabilidad.</span>
+                        </span>
+                        <span class="card-action">[ ELEGIR ]</span>
+                    </div>
+                </div>
+            </section>
+<footer class="foot">
+                Autor: <a href="https://t.me/sudoBlackArch">BlackArch</a> // Comunidad: <a href="https://t.me/PlayStation_Pulse">PlayStation Pulse</a>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        function selectVersion(version) {
+            // Normalize the old selector value; the shipped previous build is b18.10.
+            if (version === 'v2.4b18.5') version = 'v2.4b18.10';
+            // Store the selected version in localStorage
+            try { localStorage.setItem('selectedGoldHENVersion', version); } catch (error) {}
+
+            // Redirect to appropriate cache page based on version
+            if (version === 'v2.4b18.14') {
+                window.location.href = 'cache.html';
+            } else if (version === 'v2.4b18.10') {
+                window.location.href = 'cache5.html';
+            }
+        }
+
+        // Gamepad navigation
+        // Arrow keys are NOT intercepted: the PS4 browser moves its visible
+        // focus pointer natively. Cards are activated with X (Enter/Space).
+        var cards = document.querySelectorAll('.version-card');
+
+        // Handle X (Enter/Space) on focused cards
+        for (var cardIndex = 0; cardIndex < cards.length; cardIndex++) {
+            var card = cards[cardIndex];
+            card.addEventListener('keydown', function (event) {
+                var cardKey = event.key || event.keyCode;
+                if (cardKey === 'Enter' || cardKey === ' ' || cardKey === 13 || cardKey === 32) {
+                    event.preventDefault();
+                    this.click();
+                }
+            });
+        }
+
+        // Add click animation effect
+        var animatedCards = document.querySelectorAll('.version-card');
+        for (var animatedIndex = 0; animatedIndex < animatedCards.length; animatedIndex++) {
+            var animatedCard = animatedCards[animatedIndex];
+            animatedCard.addEventListener('mousedown', function () {
+                this.style.transform = 'translateY(-2px) scale(0.98)';
+            });
+
+            animatedCard.addEventListener('mouseup', function () {
+                this.style.transform = 'translateY(-5px) scale(1)';
+            });
+
+            animatedCard.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateY(0px) scale(1)';
+            });
+
+            animatedCard.addEventListener('blur', function () {
+                this.style.transform = 'translateY(0px) scale(1)';
+            });
+        }
+    </script>
+</body>
+
+</html>

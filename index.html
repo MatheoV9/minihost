@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es" manifest="navigation.manifest">
+<head>
+    <link rel="icon" type="image/png" href="minihost.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINIHOST // PS4 HOSTS</title>
+    <style>
+        * { -webkit-box-sizing: border-box; box-sizing: border-box; }
+        html { background: #151515; }
+        html, body { margin: 0; min-height: 100%; }
+        body {
+            background-color: #151515;
+            background-image: linear-gradient(rgba(57, 214, 197, .05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(57, 214, 197, .05) 1px, transparent 1px);
+            background-size: 36px 36px;
+            color: #f5f5f5;
+            font: 17px/1.4 Consolas, "Liberation Mono", monospace;
+        }
+        a { color: inherit; }
+
+        .app {
+            display: -webkit-flex;
+            display: flex;
+            -webkit-flex-direction: column;
+            flex-direction: column;
+            margin: 0 auto;
+            max-width: 1220px;
+            min-height: 100vh;
+            padding: 14px 26px 12px;
+        }
+
+        /* Top status bar */
+        .bar {
+            -webkit-align-items: center;
+            align-items: center;
+            border: 1px solid #454545;
+            display: -webkit-flex;
+            display: flex;
+            font-size: 14px;
+            -webkit-justify-content: space-between;
+            justify-content: space-between;
+            letter-spacing: .1em;
+            padding: 10px 16px;
+            text-transform: uppercase;
+        }
+        .bar b { color: #39d6c5; font-weight: 400; }
+        .bar-ready { color: #828282; }
+        .bar-ready::before { color: #39d6c5; content: "\25CF "; }
+
+        .layout {
+            display: -webkit-flex;
+            display: flex;
+            -webkit-flex: 1 0 auto;
+            flex: 1 0 auto;
+            -webkit-flex-direction: column;
+            flex-direction: column;
+            padding: 22px 0 0;
+        }
+
+        /* Header */
+        .kicker { color: #39d6c5; font-size: 14px; letter-spacing: .14em; margin: 0 0 12px; }
+        h1 { font-size: 56px; font-size: clamp(38px, 5.4vw, 62px); font-weight: 400; letter-spacing: -.07em; line-height: 1; margin: 0; }
+        h1 em { color: #39d6c5; font-style: normal; }
+        .sub { color: #b5b5b5; font-size: 18px; margin: 14px 0 0; max-width: 720px; }
+        .boot { color: #828282; font-size: 14px; list-style: none; margin: 14px 0 0; padding: 0; }
+        .boot li { margin: 3px 0; }
+        .boot b { color: #39d6c5; font-weight: 400; }
+
+        /* Menu */
+        .menu { border: 1px solid #2e2e2e; margin-top: 22px; padding: 14px; }
+        .menu-top {
+            -webkit-align-items: baseline;
+            align-items: baseline;
+            border-bottom: 1px solid #2e2e2e;
+            display: -webkit-flex;
+            display: flex;
+            -webkit-justify-content: space-between;
+            justify-content: space-between;
+            margin-bottom: 11px;
+            padding: 0 4px 10px;
+        }
+        .menu-title { color: #f5f5f5; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; }
+        .menu-hint { color: #828282; font-size: 13px; }
+        .grid { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: -4px; }
+
+        .row {
+            -webkit-align-items: center;
+            align-items: center;
+            background: #1c1c1c;
+            border: 1px solid #2e2e2e;
+            display: -webkit-flex;
+            display: flex;
+            margin: 4px;
+            min-height: 74px;
+            padding: 12px 14px;
+            text-decoration: none;
+            width: -webkit-calc(50% - 8px);
+            width: calc(50% - 8px);
+        }
+        .row:hover, .row:focus {
+            background: #242424;
+            border-color: #39d6c5;
+            outline: 0;
+        }
+        .row:focus { -webkit-box-shadow: 0 0 0 2px #151515, 0 0 0 4px #39d6c5; box-shadow: 0 0 0 2px #151515, 0 0 0 4px #39d6c5; }
+        .num { color: #828282; font-size: 14px; min-width: 42px; }
+        .row:hover .num, .row:focus .num { color: #39d6c5; }
+        .name { color: #f5f5f5; display: block; font-size: 20px; line-height: 1.2; }
+        .meta { color: #b5b5b5; display: block; font-size: 13px; margin-top: 4px; }
+        .go { color: #828282; font-size: 13px; margin-left: auto; opacity: 0; padding-left: 12px; white-space: nowrap; }
+        .row:hover .go, .row:focus .go { opacity: 1; color: #39d6c5; }
+
+        /* Footer */
+        .foot {
+            border-top: 1px solid #2e2e2e;
+            color: #828282;
+            font-size: 13px;
+            margin-top: 16px;
+            padding: 12px 4px 2px;
+            text-align: center;
+        }
+        .foot a { color: #b5b5b5; }
+        .foot a:hover, .foot a:focus { color: #39d6c5; }
+
+        @media (max-width: 760px) {
+            body { font-size: 16px; }
+            .app { padding: 8px 10px; }
+            .bar { font-size: 12px; padding: 8px 12px; }
+            .layout { padding-top: 16px; }
+            h1 { font-size: 40px; }
+            .sub { font-size: 16px; }
+            .row { width: -webkit-calc(100% - 8px); width: calc(100% - 8px); }
+            .row { min-height: 64px; }
+            .menu-hint { display: none; }
+            .np-name { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <header class="bar">
+            <span><b>MINIHOST</b> // hosts de PS4</span>
+            <span class="bar-ready">listo</span>
+        </header>
+
+        <main class="layout">
+            <p class="kicker">$ ./launch --select-host</p>
+            <h1>Elegí <em>firmware</em></h1>
+            <p class="sub">Elegí el host que corresponda al firmware instalado en tu PlayStation 4.</p>
+            <ul class="boot">
+                <li>[ <b>ok</b> ] 8 rutas de host detectadas</li>
+                <li id="navigation-cache-status">[ <b>...</b> ] comprobando la caché del menú sin conexión</li>
+            </ul>
+
+            <section class="menu" aria-label="Menú de hosts por firmware">
+                <div class="menu-top">
+                    <span class="menu-title">Rutas disponibles</span>
+                    <span class="menu-hint">&uarr; &darr; mover &nbsp; X seleccionar</span>
+                </div>
+                <nav class="grid">
+                    <a class="row" href="1400/index.html">
+                        <span class="num">01</span>
+                        <span><span class="name">FW 14.00–14.02</span><span class="meta">Afterglow GoldHEN // host sin conexión</span></span>
+                        <span class="go">[ ELEGIR ]</span>
+                    </a>
+                    <a class="row" href="1352/index.html">
+                        <span class="num">02</span>
+                        <span><span class="name">FW 13.02–13.52</span><span class="meta">SlopKit GoldHEN // host sin conexión</span></span>
+                        <span class="go">[ ELEGIR ]</span>
+                    </a>
+                    <a class="row" href="1300/index.html">
+                        <span class="num">03</span>
+                        <span><span class="name">FW 11.00–12.02 / 12.50–13.00</span><span class="meta">SlopKit WebKit // versión actual</span></span>
+                        <span class="go">[ ELEGIR ]</span>
+                    </a>
+                    <a class="row" href="css/version-selector.html">
+                        <span class="num">04</span>
+                        <span><span class="name">FW 6.00–11.02</span><span class="meta">CSSFontFace // host de GoldHEN</span></span>
+                        <span class="go">[ ELEGIR ]</span>
+                    </a>
+                    <a class="row" href="900/version-selector.html">
+                        <span class="num">05</span>
+                        <span><span class="name">FW 9.00–9.60</span><span class="meta">PSFree / Lapse // host de GoldHEN</span></span>
+                        <span class="go">[ ELEGIR ]</span>
+                    </a>
+                    <a class="row" href="700/version-selector.html">
+                        <span class="num">06</span>
+                        <span><span class="name">FW 7.00–8.52</span><span class="meta">PSFree / Lapse // host de GoldHEN</span></span>
+                        <span class="go">[ ELEGIR ]</span>
+                    </a>
+                    <a class="row" href="672/index.html">
+                        <span class="num">07</span>
+                        <span><span class="name">FW 6.72</span><span class="meta">Host dedicado // payloads de utilidades</span></span>
+                        <span class="go">[ ELEGIR ]</span>
+                    </a>
+                    <a class="row" href="505/index.html">
+                        <span class="num">08</span>
+                        <span><span class="name">FW 5.05</span><span class="meta">Host dedicado // payloads de utilidades</span></span>
+                        <span class="go">[ ELEGIR ]</span>
+                    </a>
+                </nav>
+            </section>
+<footer class="foot">
+                Autor: <a href="https://t.me/sudoBlackArch">BlackArch</a> // Comunidad: <a href="https://t.me/PlayStation_Pulse">PlayStation Pulse</a>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            // Do not intercept arrow keys: the PS4 browser moves its visible
+            // focus pointer natively (spatial navigation). This only places
+            // the initial focus so the cursor is visible right after load.
+            var first = document.querySelector('.row');
+            if (first) first.focus();
+        })();
+    </script>
+<script>
+        (function () {
+            var label = document.getElementById('navigation-cache-status');
+            var cache = window.applicationCache;
+            function show(message) { label.textContent = message; }
+            if (!cache) { show('[ -- ] caché del menú sin conexión no disponible'); return; }
+            function ready() { show('[ ok ] menú guardado; abrí un host con conexión para guardar sus recursos'); }
+            cache.addEventListener('checking', function () { show('[ ... ] comprobando la caché del menú sin conexión'); }, false);
+            cache.addEventListener('downloading', function () { show('[ ... ] descargando la caché del menú sin conexión'); }, false);
+            cache.addEventListener('cached', ready, false);
+            cache.addEventListener('noupdate', ready, false);
+            cache.addEventListener('updateready', function () {
+                try { cache.swapCache(); } catch (error) {}
+                show('[ ok ] caché del menú actualizada; volvé a abrir esta página para usarla');
+            }, false);
+            cache.addEventListener('error', function () {
+                if (cache.status === cache.IDLE || cache.status === cache.UPDATEREADY) {
+                    show('[ ok ] menú guardado disponible; no se pudo comprobar si hay actualizaciones');
+                } else { show('[ ! ] falló la instalación de la caché del menú'); }
+            }, false);
+            cache.addEventListener('obsolete', function () { show('[ ! ] se eliminó la caché del menú; conectate para instalarla nuevamente'); }, false);
+            if (cache.status === cache.IDLE) ready();
+            else if (cache.status === cache.UPDATEREADY) show('[ ok ] hay una actualización del menú; volvé a abrir esta página');
+        }());
+    </script>
+</body>
+</html>
