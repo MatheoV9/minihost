@@ -170,6 +170,40 @@
     <script defer src="payloads.js"></script>
     <script defer src="loader.js"></script>
     <script type="module" src="alert.js"></script>
+
+<style id="night-city-theme">
+/* NIGHT CITY // MINIHOST visual layer. Presentation only: exploit and payload logic untouched. */
+:root{--bg:#08090d!important;--panel:#11141b!important;--panel-2:#191e27!important;--line:#343b48!important;--line-bright:#596477!important;--text:#f4f5f7!important;--muted:#c0c6d0!important;--dim:#8993a3!important;--accent:#fcee0a!important;--red:#ff3158!important;--amber:#ffb000!important}
+html{background:#08090d!important}
+body{color:#f4f5f7!important;background-color:#08090d!important;background-image:linear-gradient(rgba(252,238,10,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.035) 1px,transparent 1px),radial-gradient(ellipse at 80% 0%,rgba(255,49,88,.13),transparent 42%),radial-gradient(ellipse at 0% 80%,rgba(0,240,255,.08),transparent 45%)!important;background-size:32px 32px,32px 32px,auto,auto!important;font-family:Consolas,"Liberation Mono",monospace!important}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.11;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.08) 4px);mix-blend-mode:screen}
+a{transition:color .15s ease,border-color .15s ease,background .15s ease}
+.app{max-width:1280px!important}
+.bar,.menu,.status,.controls,.foot,.version-card,.progress-wrapper,.section-title,.menu-top{border-color:rgba(252,238,10,.32)!important}
+.bar{background:linear-gradient(90deg,rgba(252,238,10,.09),transparent 58%)!important;box-shadow:0 0 24px rgba(252,238,10,.045),inset 3px 0 #fcee0a!important;text-shadow:0 0 12px rgba(252,238,10,.15)}
+.bar b,.bar-fw:before,.bar-ready:before,.kicker,h1 em,.boot b,.ok,#state,#cache.cacheok,.progress-label,.menu-title,.section-title{color:#fcee0a!important}
+.kicker{letter-spacing:.2em!important;text-transform:uppercase}
+h1{font-weight:800!important;letter-spacing:-.055em!important;text-transform:uppercase!important;text-shadow:3px 3px 0 rgba(255,49,88,.2)!important}
+h1 em{ text-shadow:0 0 18px rgba(252,238,10,.25)!important}
+.sub{color:#c0c6d0!important}
+.boot{color:#9ca6b5!important}
+.menu,.status,.controls,.progress-wrapper{background:rgba(14,17,23,.92)!important;box-shadow:0 12px 38px rgba(0,0,0,.3)!important}
+.row,.grid button,.grid-goldhen button,.version-card,button,.btn{background:linear-gradient(135deg,#151a22,#0e1117)!important;border:1px solid #394354!important;color:#f4f5f7!important;transition:all .16s ease!important}
+.row:hover,.row:focus,.grid button:hover,.grid button:focus,.grid-goldhen button:hover,.grid-goldhen button:focus,.version-card:hover,.version-card:focus,button:hover,button:focus,.btn:hover,.btn:focus{background:linear-gradient(120deg,rgba(252,238,10,.16),rgba(255,49,88,.08))!important;border-color:#fcee0a!important;color:#fcee0a!important;box-shadow:0 0 0 1px rgba(252,238,10,.25),0 0 22px rgba(252,238,10,.10)!important;outline:0}
+.num,.go{color:#00e5ff!important}
+.status{border-left:3px solid #fcee0a!important}
+#msgs2{border-left-color:#fcee0a!important;color:#fcee0a!important}
+#msgs{border-left-color:#00e5ff!important}
+.progress-fill{background:linear-gradient(90deg,#fcee0a,#ff3158)!important;box-shadow:0 0 18px rgba(252,238,10,.35)!important}
+.progress-bar{border-color:#4a5261!important;background:#0b0e13!important}
+input,select,textarea{background:#0b0e13!important;color:#f4f5f7!important;border:1px solid #596477!important}
+a:focus-visible,button:focus-visible{outline:2px solid #fcee0a!important;outline-offset:3px}
+.foot{color:#8e98a8!important;border-top-color:rgba(252,238,10,.25)!important}
+.foot a{color:#aeb7c4!important}
+.foot a:hover,.foot a:focus{color:#fcee0a!important}
+@media(max-width:760px){h1{text-shadow:2px 2px 0 rgba(255,49,88,.18)!important}.menu,.controls{padding:11px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 
 <body onload="if (window.ps4FirmwareSupported) load_exploit();">
