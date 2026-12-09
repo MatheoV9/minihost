@@ -263,7 +263,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #fcee0a!important;outline
             cache.addEventListener('noupdate', ready, false);
             cache.addEventListener('updateready', function () {
                 try { cache.swapCache(); } catch (error) {}
-                show('[ ok ] caché del menú actualizada; volvé a abrir esta página para usarla');
+                show('[ ok ] menú actualizado; recargando para aplicar el arranque automático...');
+                setTimeout(function () { window.location.reload(); }, 150);
             }, false);
             cache.addEventListener('error', function () {
                 if (cache.status === cache.IDLE || cache.status === cache.UPDATEREADY) {
