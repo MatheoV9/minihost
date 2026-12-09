@@ -185,8 +185,11 @@
         function selectVersion(version) {
             // Normalize the old selector value; the shipped previous build is b18.10.
             if (version === 'v2.4b18.5') version = 'v2.4b18.10';
-            // Store the selected version in localStorage
-            try { localStorage.setItem('selectedGoldHENVersion', version); } catch (error) {}
+            // Store the selected version. Automatic routing also re-enables the host's auto-jailbreak.
+            try {
+                localStorage.setItem('selectedGoldHENVersion', version);
+                if (window.location.search.indexOf('autostart=1') !== -1) localStorage.setItem('autoJb', 'true');
+            } catch (error) {}
 
             // Redirect to appropriate cache page based on version
             if (version === 'v2.4b18.14') {
