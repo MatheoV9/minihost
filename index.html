@@ -280,7 +280,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #fcee0a!important;outline
 (function () {
     // Automatic PS4 firmware router. Keep the manual menu available with ?manual=1.
     if (location.search.indexOf('manual=1') !== -1) return;
-    var match = /PlayStation\\s+4[\\/ ](\\d+)\\.(\\d+)/.exec(navigator.userAgent || '');
+    var match = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent || '');
     if (!match) return; // Desktop/mobile visitors keep the firmware menu.
 
     var major = parseInt(match[1], 10);
