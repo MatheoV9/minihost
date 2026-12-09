@@ -296,9 +296,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #fcee0a!important;outline
     if (fw === 1400 || fw === 1402) { route = '1400/index.html'; autoHen = true; }
     else if ([1302, 1304, 1350, 1352].indexOf(fw) !== -1) { route = '1352/index.html'; autoHen = true; }
     else if ([1100, 1150, 1152, 1200, 1202, 1250, 1252, 1300].indexOf(fw) !== -1) { route = '1300/index.html'; autoHen = true; }
-    else if (fw >= 900 && fw <= 960) { route = '900/version-selector.html'; autoHen = true; }
-    else if (fw >= 700 && fw <= 852) { route = '700/version-selector.html'; autoHen = true; }
-    else if ((fw >= 600 && fw <= 650) || (fw >= 1000 && fw <= 1102)) { route = 'css/version-selector.html'; autoHen = true; }
+    else if ([900, 903, 904, 950, 951, 960].indexOf(fw) !== -1) { route = '900/version-selector.html'; autoHen = true; }
+    else if ([700, 701, 702, 750, 751, 755, 800, 801, 803, 850, 852].indexOf(fw) !== -1) { route = '700/version-selector.html'; autoHen = true; }
+    else if ((fw >= 600 && fw <= 672) || (fw >= 1000 && fw <= 1102)) { route = 'css/version-selector.html'; autoHen = true; }
 
     if (!route) return; // Unsupported or utility-only firmware: do not launch an exploit.
     try {
