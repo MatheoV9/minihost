@@ -1,0 +1,72 @@
+/* MINIHOST // NIGHT CITY global visual layer
+   Presentation only. No JavaScript, exploit, payload, timing, storage or navigation rules are changed. */
+:root {
+  --bg:#08090d; --panel:#11141b; --panel-2:#191e27; --line:#343b48;
+  --line-bright:#596477; --text:#f4f5f7; --muted:#c0c6d0; --dim:#8993a3;
+  --accent:#fcee0a; --red:#ff3158; --amber:#ffb000;
+}
+html { background:#08090d !important; color-scheme:dark; }
+body {
+  color:#f4f5f7 !important;
+  background-color:#08090d !important;
+  background-image:
+    linear-gradient(rgba(252,238,10,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,240,255,.035) 1px,transparent 1px),
+    radial-gradient(ellipse at 82% 0%,rgba(255,49,88,.13),transparent 44%),
+    radial-gradient(ellipse at 0% 85%,rgba(0,229,255,.075),transparent 46%) !important;
+  background-size:32px 32px,32px 32px,auto,auto !important;
+  font-family:Consolas,"Liberation Mono",monospace !important;
+}
+a { color:#00e5ff; }
+a:hover,a:focus { color:#fcee0a !important; }
+h1,h2,h3,h4 { color:#f4f5f7; text-transform:uppercase; text-shadow:2px 2px 0 rgba(255,49,88,.16); }
+h1 em,h1 strong,.accent,.kicker,.bar b,.bar-fw:before,.bar-chain:before,.bar-ready:before,
+.boot b,.ok,#state,.progress-label,.menu-title,.section-title { color:#fcee0a !important; }
+.bar,.menu,.status,.controls,.foot,.version-card,.progress-wrapper,.section-title,.menu-top,
+.panel,.card,.container-box,.box,.content-box,.info-box {
+  border-color:rgba(252,238,10,.32) !important;
+}
+.bar {
+  background:linear-gradient(90deg,rgba(252,238,10,.09),transparent 62%) !important;
+  box-shadow:inset 3px 0 #fcee0a,0 0 24px rgba(252,238,10,.045) !important;
+}
+.menu,.status,.controls,.progress-wrapper,.panel,.card,.container-box,.box,.content-box,.info-box {
+  background-color:rgba(14,17,23,.94) !important;
+  box-shadow:0 12px 34px rgba(0,0,0,.28) !important;
+}
+button,.btn,input[type=button],input[type=submit],.row,.version-card,
+.grid button,.grid-goldhen button {
+  background:linear-gradient(135deg,#151a22,#0e1117) !important;
+  border:1px solid #394354 !important;
+  color:#f4f5f7 !important;
+}
+button:hover,button:focus,.btn:hover,.btn:focus,input[type=button]:hover,input[type=submit]:hover,
+.row:hover,.row:focus,.version-card:hover,.version-card:focus,
+.grid button:hover,.grid button:focus,.grid-goldhen button:hover,.grid-goldhen button:focus {
+  background:linear-gradient(120deg,rgba(252,238,10,.16),rgba(255,49,88,.08)) !important;
+  border-color:#fcee0a !important; color:#fcee0a !important;
+  box-shadow:0 0 0 1px rgba(252,238,10,.22),0 0 20px rgba(252,238,10,.09) !important;
+}
+input,select,textarea {
+  background:#0b0e13 !important; color:#f4f5f7 !important;
+  border:1px solid #596477 !important;
+}
+pre,code,#out,.log,.console,.output {
+  background:#0b0e13 !important; color:#d8e0ea !important;
+  border-color:#394354 !important;
+}
+.progress-bar { background:#0b0e13 !important; border-color:#4a5261 !important; }
+.progress-fill { background:linear-gradient(90deg,#fcee0a,#ff3158) !important; }
+.status { border-left:3px solid #fcee0a !important; }
+#msgs2 { border-left-color:#fcee0a !important; color:#fcee0a !important; }
+#msgs { border-left-color:#00e5ff !important; }
+.foot { color:#8993a3 !important; border-top-color:rgba(252,238,10,.25) !important; }
+.foot a { color:#b8c1ce !important; }
+.foot a:hover,.foot a:focus { color:#fcee0a !important; }
+:focus-visible { outline:2px solid #fcee0a !important; outline-offset:3px; }
+@media(max-width:760px) {
+  body { background-size:26px 26px,26px 26px,auto,auto !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+}
