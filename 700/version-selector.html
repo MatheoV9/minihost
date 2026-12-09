@@ -265,6 +265,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #fcee0a!important;outline
                 this.style.transform = 'translateY(0px) scale(1)';
             });
         }
+
+        // Automatic mode is requested only by the firmware router.
+        if (window.location.search.indexOf('autostart=1') !== -1) {
+            setTimeout(function () { selectVersion('v2.4b18.14'); }, 250);
+        }
     </script>
 </body>
 
