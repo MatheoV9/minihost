@@ -2,7 +2,7 @@ CACHE MANIFEST
 # generated; do not edit by hand
 # minihost-ui-v2-20261127
 includes/script.js #4f5fda31dd5a8b54a00514b24777c1a2b1a4cdef0ac081f7513a51e3aad0514a
-index.html #4c37bf312f4274411c84a1782b7e7ad145244bae9d33f899adb9ba594bba7350
+index.html #aead2e2760778afdce06f58142b5fc1c128e59c01cb8fab68e64e7d9732323ad
 src/lapse.js #8a3841c61ff8219c9b996672da74dbf65a57f5265265d6665c30449a14b4aeae
 src/loader.js #57f9bce0340bb5c7d59b24a5370c86300063edec435ece75c1491e55dbd980c8
 src/main.js #29f1b39f4cc598d4ac312eed85c8d87f52f5f9208f7cea534b91a1cffb829c4f
