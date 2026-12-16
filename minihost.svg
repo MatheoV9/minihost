@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <filter id="glowY" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowC" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="256" height="256" rx="38" fill="#08090d"/>
+  <path d="M34 14H222Q242 14 242 34V222Q242 242 222 242H34Q14 242 14 222V34Q14 14 34 14Z" fill="none" stroke="#fcee0a" stroke-width="8" filter="url(#glowY)"/>
+  <path d="M52 196V62H88L128 116L168 62H204V196H168V119L128 173L88 119V196Z" fill="#fcee0a" stroke="#fcee0a" stroke-linejoin="round" filter="url(#glowY)"/>
+  <path d="M52 62H88L128 116" fill="none" stroke="#00e5ff" stroke-width="4" opacity=".95" filter="url(#glowC)"/>
+  <path d="M168 196H204V158" fill="none" stroke="#ff3158" stroke-width="4" opacity=".95"/>
+  <path d="M22 78V42Q22 22 42 22H78" fill="none" stroke="#00e5ff" stroke-width="3"/>
+  <path d="M178 234H214Q234 234 234 214V178" fill="none" stroke="#ff3158" stroke-width="3"/>
+</svg>
